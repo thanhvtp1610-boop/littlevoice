@@ -1,6 +1,6 @@
 {
   "name": "Little Voices, Big Steps",
-  "description": "A warm, cozy infant room e-newsletter and print-ready family guide supporting babies' early talking (9 to 15 months) in the Eglinton & Jane community.",
+  "description": "A warm, cozy family guide supporting babies' early talking (9 to 15 months) in the Eglinton & Jane community.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

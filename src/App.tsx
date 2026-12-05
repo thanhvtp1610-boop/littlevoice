@@ -1,11 +1,54 @@
 import { useEffect, useState } from 'react';
-import { DEFAULT_NEWSLETTER_DATA } from './data/newsletterContent';
+import { RotateCcw } from 'lucide-react';
+import {
+  DEFAULT_NEWSLETTER_DATA,
+  normalizeNewsletterDashes,
+  type NewsletterData,
+} from './data/newsletterContent';
 import { ReadingGuide } from './components/ReadingGuide';
 
+const DATA_STORAGE_KEY = 'little-voices-direct-edit-v2';
+
+function loadSavedData(): NewsletterData {
+  try {
+    const raw = localStorage.getItem(DATA_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<NewsletterData>;
+      if (parsed && parsed.meta && Array.isArray(parsed.tips)) {
+        return normalizeNewsletterDashes({
+          ...DEFAULT_NEWSLETTER_DATA,
+          ...parsed,
+          meta: { ...DEFAULT_NEWSLETTER_DATA.meta, ...parsed.meta },
+          captions: { ...DEFAULT_NEWSLETTER_DATA.captions, ...parsed.captions },
+          didYouKnow: { ...DEFAULT_NEWSLETTER_DATA.didYouKnow, ...parsed.didYouKnow },
+          whenToCheckIn: {
+            ...DEFAULT_NEWSLETTER_DATA.whenToCheckIn,
+            ...parsed.whenToCheckIn,
+          },
+        });
+      }
+    }
+  } catch {
+    // Ignore storage parse issues and fall back to defaults
+  }
+  return DEFAULT_NEWSLETTER_DATA;
+}
+
 export default function App() {
-  const data = DEFAULT_NEWSLETTER_DATA;
+  const [data, setData] = useState<NewsletterData>(loadSavedData);
   const [comfortText, setComfortText] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const hasCustomEdits = JSON.stringify(data) !== JSON.stringify(DEFAULT_NEWSLETTER_DATA);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(data));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [data]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,6 +67,20 @@ export default function App() {
 
   const handleNavClick = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleResetDefault = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
+    setData(DEFAULT_NEWSLETTER_DATA);
+    setConfirmReset(false);
+    try {
+      localStorage.removeItem(DATA_STORAGE_KEY);
+    } catch {
+      // Ignore storage error
+    }
   };
 
   return (
@@ -46,7 +103,7 @@ export default function App() {
           {/* Zone 2: 4 concise single-line text nav links */}
           <nav
             className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#755E4E]"
-            aria-label="Newsletter sections"
+            aria-label="Page sections"
           >
             <button
               type="button"
@@ -121,7 +178,7 @@ export default function App() {
 
       {/* ==================== MAIN CONTENT ==================== */}
       <main className="max-w-[1160px] mx-auto px-5 sm:px-8">
-        <ReadingGuide data={data} comfortText={comfortText} />
+        <ReadingGuide data={data} comfortText={comfortText} onUpdateData={setData} />
       </main>
 
       {/* ==================== QUIET FOOTER ==================== */}
@@ -130,9 +187,35 @@ export default function App() {
           <div className="space-y-1">
             <p className="text-sm font-extrabold text-[#3A2B22]">{data.meta.title}</p>
             <p>
-              {data.meta.edition} · {data.meta.community} · {data.meta.supportLine}
+              {data.meta.community} · {data.meta.supportLine}
             </p>
           </div>
+
+          {hasCustomEdits && (
+            <div className="inline-flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleResetDefault}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  confirmReset
+                    ? 'bg-[#B36B76] text-[#FFFFFF] hover:bg-[#9B5862]'
+                    : 'text-[#7A6557] hover:text-[#3A2B22] hover:bg-[#EFE4D6]/80'
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                {confirmReset ? 'Confirm Reset' : 'Reset Default Text'}
+              </button>
+              {confirmReset && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#7A6557] hover:text-[#3A2B22] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </footer>
     </div>

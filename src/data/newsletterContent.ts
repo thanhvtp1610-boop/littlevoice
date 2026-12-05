@@ -142,7 +142,7 @@ export const DEFAULT_NEWSLETTER_DATA: NewsletterData = {
     title: 'Little Voices, Big Steps',
     subtitle: 'Supporting Your Baby’s Early Talking',
     ageRange: '9 to 15 Months',
-    edition: 'Infant Room Newsletter',
+    edition: '',
     community: 'Eglinton & Jane Community',
     supportLine: 'Early Years Family Support',
     welcomeLead: 'A warm note from your Infant Room educators:',

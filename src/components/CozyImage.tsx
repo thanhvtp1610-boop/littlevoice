@@ -4,7 +4,7 @@ import { BookOpen } from 'lucide-react';
 interface CozyImageProps {
   src: string;
   alt: string;
-  caption?: string;
+  caption?: ReactNode;
   credit?: ReactNode;
   className?: string;
   imgClassName?: string;
