@@ -31,26 +31,26 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
         }`}
       >
         {/* Cozy Editorial Masthead */}
-        <header className="rounded-xl bg-gradient-to-br from-[#2C5E53]/92 to-[#3A7568]/88 text-[#FAF7F2] px-5 py-4 mb-3 flex items-center justify-between gap-4">
+        <header className="rounded-xl bg-gradient-to-br from-[#9A6B4A]/92 to-[#B58367]/88 text-[#FCF8F2] px-5 py-4 mb-3 flex items-center justify-between gap-4">
           <div>
             <h1 className="text-[22pt] font-extrabold tracking-tight leading-[1.08] text-[#FFFFFF]">
               {data.meta.title}
             </h1>
-            <p className="text-[10.5pt] font-semibold text-[#F5DEC8] mt-1">
+            <p className="text-[10.5pt] font-semibold text-[#FDE9EB] mt-1">
               {data.meta.subtitle}
               {data.meta.ageRange ? ` (${data.meta.ageRange})` : ''}
             </p>
           </div>
-          <div className="rounded-lg bg-white/10 border border-white/25 px-3 py-2 text-right text-[7.8pt] leading-[1.35] shrink-0">
+          <div className="rounded-lg bg-white/14 border border-white/30 px-3 py-2 text-right text-[7.8pt] leading-[1.35] shrink-0">
             <div className="font-bold text-[#FFFFFF]">{data.meta.edition}</div>
-            <div className="text-[#E6EFEA]">{data.meta.community}</div>
-            <div className="text-[#E6EFEA]">{data.meta.supportLine}</div>
+            <div className="text-[#FCF2E8]">{data.meta.community}</div>
+            <div className="text-[#FCF2E8]">{data.meta.supportLine}</div>
           </div>
         </header>
 
         {/* Warm Welcome Note */}
-        <div className="rounded-lg bg-[#FAF2E8]/72 border border-[#EAD9C4]/80 px-3.5 py-2 mb-3.5 text-[8.4pt] leading-[1.38] text-[#4A3B31] italic">
-          <strong className="not-italic font-bold text-[#2C2621]">
+        <div className="rounded-lg bg-[#FBF1DF]/78 border border-[#EAD3B0]/85 px-3.5 py-2 mb-3.5 text-[8.4pt] leading-[1.38] text-[#4E3E33] italic">
+          <strong className="not-italic font-bold text-[#3A2B22]">
             {data.meta.welcomeLead}
           </strong>{' '}
           {data.meta.welcomeBody}
@@ -60,7 +60,7 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
         <div className="grid grid-cols-2 gap-5 flex-1">
           {/* Page 1: Left Column */}
           <div className="flex flex-col">
-            <h2 className="text-[11.2pt] font-extrabold text-[#2C5E53] border-b border-[#D8CEBE] pb-1 mb-2">
+            <h2 className="text-[11.2pt] font-extrabold text-[#9A6B4A] border-b border-[#E5D4C1] pb-1 mb-2">
               {data.developmentalHeading}
             </h2>
             {data.developmentalParagraphs.map((paragraph, index) => (
@@ -89,11 +89,11 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
             </figure>
 
             {/* Did You Know Callout */}
-            <div className="rounded-lg bg-[#EDF4F0]/75 border border-[#CFE0D7]/80 px-3 py-2.5 mt-auto">
-              <h3 className="text-[9.4pt] font-extrabold text-[#1F4A40] mb-1">
+            <div className="rounded-lg bg-[#FBECEF]/78 border border-[#EED0D6]/85 px-3 py-2.5 mt-auto">
+              <h3 className="text-[9.4pt] font-extrabold text-[#8A4B56] mb-1">
                 {data.didYouKnow.title}
               </h3>
-              <p className="text-[8.15pt] leading-[1.38] text-[#2C2621]">
+              <p className="text-[8.15pt] leading-[1.38] text-[#3A2B22]">
                 {renderFormattedText(data.didYouKnow.body)}
               </p>
             </div>
@@ -101,7 +101,7 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
 
           {/* Page 1: Right Column */}
           <div>
-            <h2 className="text-[11.2pt] font-extrabold text-[#2C5E53] border-b border-[#D8CEBE] pb-1 mb-2">
+            <h2 className="text-[11.2pt] font-extrabold text-[#9A6B4A] border-b border-[#E5D4C1] pb-1 mb-2">
               {data.tipsHeading}
             </h2>
 
@@ -190,14 +190,14 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
             </figure>
 
             {/* Further Information */}
-            <h2 className="text-[10.8pt] font-extrabold text-[#2C5E53] border-b border-[#D8CEBE] pb-1 mb-2 mt-3">
+            <h2 className="text-[10.8pt] font-extrabold text-[#9A6B4A] border-b border-[#E5D4C1] pb-1 mb-2 mt-3">
               {data.furtherInfoHeading}
             </h2>
-            <ul className="space-y-1.5 text-[8.15pt] leading-[1.36] text-[#3B332C]">
+            <ul className="space-y-1.5 text-[8.15pt] leading-[1.36] text-[#4E3E33]">
               {data.furtherInfoLinks.map((item) => (
                 <li key={item.id}>
-                  <strong className="font-bold text-[#2C2621]">{item.name}</strong> (
-                  <span className="font-bold text-[#2C5E53]">{item.domain}</span>):{' '}
+                  <strong className="font-bold text-[#3A2B22]">{item.name}</strong> (
+                  <span className="font-bold text-[#9A6B4A]">{item.domain}</span>):{' '}
                   {item.description}
                 </li>
               ))}
@@ -206,10 +206,10 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
 
           {/* Page 2: Right Column */}
           <div>
-            <h2 className="text-[10.8pt] font-extrabold text-[#2C5E53] border-b border-[#D8CEBE] pb-1 mb-2">
+            <h2 className="text-[10.8pt] font-extrabold text-[#9A6B4A] border-b border-[#E5D4C1] pb-1 mb-2">
               {data.communityHeading}
             </h2>
-            <p className="text-[8.15pt] leading-[1.36] text-[#3B332C] mb-2">
+            <p className="text-[8.15pt] leading-[1.36] text-[#4E3E33] mb-2">
               {renderFormattedText(data.communityIntro)}
             </p>
 
@@ -217,41 +217,41 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
               {data.communityResources.map((res, idx) => (
                 <div
                   key={res.id}
-                  className="rounded-lg bg-[#FAF7F2]/75 border border-[#E5DDD0]/80 px-3 py-2"
+                  className="rounded-lg bg-[#FCF8F2]/80 border border-[#E8D9C7]/85 px-3 py-2"
                 >
-                  <h3 className="text-[9pt] font-extrabold text-[#244E45] mb-0.5">
+                  <h3 className="text-[9pt] font-extrabold text-[#8A5A3B] mb-0.5">
                     {idx + 1}. {res.name}
                   </h3>
-                  <p className="text-[8.05pt] leading-[1.34] text-[#3B332C] mb-1">
+                  <p className="text-[8.05pt] leading-[1.34] text-[#4E3E33] mb-1">
                     {renderFormattedText(res.description)}{' '}
                     {res.highlight && (
-                      <strong className="font-bold text-[#2C2621]">{res.highlight}</strong>
+                      <strong className="font-bold text-[#3A2B22]">{res.highlight}</strong>
                     )}
                   </p>
-                  <ul className="space-y-0.5 text-[7.85pt] leading-[1.32] text-[#463E37]">
+                  <ul className="space-y-0.5 text-[7.85pt] leading-[1.32] text-[#5C4A3E]">
                     {res.location && (
                       <li>
-                        <strong className="font-bold text-[#2C2621]">Location:</strong>{' '}
+                        <strong className="font-bold text-[#3A2B22]">Location:</strong>{' '}
                         {res.location}
                         {res.schedule ? ` - ${res.schedule}.` : ''}
                       </li>
                     )}
                     {res.phoneDisplay && res.id === 'macaulay-earlyon' && (
                       <li>
-                        <strong className="font-bold text-[#2C2621]">Phone:</strong>{' '}
+                        <strong className="font-bold text-[#3A2B22]">Phone:</strong>{' '}
                         {res.phoneDisplay} &nbsp;|&nbsp;{' '}
-                        <strong className="font-bold text-[#2C2621]">Web:</strong>{' '}
+                        <strong className="font-bold text-[#3A2B22]">Web:</strong>{' '}
                         <em>{res.website}</em>
                       </li>
                     )}
                     <li>
-                      <strong className="font-bold text-[#2C2621]">How to Access:</strong>{' '}
+                      <strong className="font-bold text-[#3A2B22]">How to Access:</strong>{' '}
                       {renderFormattedText(res.howToAccess)}
                     </li>
                     <li>
-                      <strong className="font-bold text-[#2C2621]">Cost:</strong> {res.cost}{' '}
+                      <strong className="font-bold text-[#3A2B22]">Cost:</strong> {res.cost}{' '}
                       &nbsp;|&nbsp;{' '}
-                      <strong className="font-bold text-[#2C2621]">Languages:</strong>{' '}
+                      <strong className="font-bold text-[#3A2B22]">Languages:</strong>{' '}
                       {res.languages}
                     </li>
                   </ul>
@@ -262,8 +262,8 @@ export function PrintSheet({ data, isPreviewMode = false }: PrintSheetProps) {
         </div>
 
         {/* Full-Width APA References Section */}
-        <section className="mt-auto pt-2.5 border-t border-[#D8CEBE]">
-          <h2 className="text-[9.6pt] font-extrabold text-[#2C5E53] mb-1.5">
+        <section className="mt-auto pt-2.5 border-t border-[#E5D4C1]">
+          <h2 className="text-[9.6pt] font-extrabold text-[#9A6B4A] mb-1.5">
             References
           </h2>
           <div>

@@ -24,7 +24,7 @@ export function CozyImage({
 
   return (
     <figure className={className}>
-      <div className="relative overflow-hidden rounded-xl border border-white/80 ring-1 ring-[#E5DDD0]/70 bg-white/55 backdrop-blur-sm shadow-[0_8px_28px_rgba(44,38,33,0.05)]">
+      <div className="relative overflow-hidden rounded-xl border border-white/80 ring-1 ring-[#E8D8C6]/75 bg-white/55 backdrop-blur-sm shadow-[0_8px_28px_rgba(92,64,45,0.05)]">
         {!hasError ? (
           <img
             src={src}
@@ -34,9 +34,9 @@ export function CozyImage({
             className={`w-full h-full object-cover block ${imgClassName}`}
           />
         ) : (
-          <div className="w-full h-full min-h-[180px] flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-br from-[#F3EDE3] via-[#FAF7F2] to-[#EBE2D3] text-center">
-            <BookOpen className="w-7 h-7 text-[#2C5E53]" aria-hidden="true" />
-            <span className="font-display text-sm text-[#463E37]">{fallbackTitle}</span>
+          <div className="w-full h-full min-h-[180px] flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-br from-[#FBF1DF] via-[#FCF8F2] to-[#FBECEF] text-center">
+            <BookOpen className="w-7 h-7 text-[#9A6B4A]" aria-hidden="true" />
+            <span className="font-display text-sm text-[#574538]">{fallbackTitle}</span>
           </div>
         )}
       </div>
