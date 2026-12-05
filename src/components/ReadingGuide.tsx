@@ -3,19 +3,18 @@ import { Check, Copy, ExternalLink } from 'lucide-react';
 import {
   NEWSLETTER_IMAGES,
   PHOTO_CREDITS,
+  renderFormattedText,
   type CommunityResource,
   type NewsletterData,
   type PhotoCredit,
 } from '../data/newsletterContent';
 import { CozyImage } from './CozyImage';
-import { EditableText } from './EditableText';
 
 type ResourceFilter = 'all' | CommunityResource['category'];
 
 interface ReadingGuideProps {
   data: NewsletterData;
   comfortText: boolean;
-  onUpdateData: (updater: (prev: NewsletterData) => NewsletterData) => void;
 }
 
 function renderPhotoCredit(credit: PhotoCredit): ReactNode {
@@ -45,7 +44,7 @@ function renderPhotoCredit(credit: PhotoCredit): ReactNode {
   );
 }
 
-export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuideProps) {
+export function ReadingGuide({ data, comfortText }: ReadingGuideProps) {
   const [selectedWordId, setSelectedWordId] = useState<string>(
     data.earlyWordExamples[0]?.id ?? ''
   );
@@ -98,89 +97,25 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
           <div className="lg:col-span-6 flex flex-col justify-between gap-6">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#7A6557] flex flex-wrap items-center gap-x-2 gap-y-1">
-                <EditableText
-                  as="span"
-                  singleLine
-                  ariaLabel="Community name"
-                  value={data.meta.community}
-                  onChange={(val) =>
-                    onUpdateData((prev) => ({
-                      ...prev,
-                      meta: { ...prev.meta, community: val },
-                    }))
-                  }
-                />
+                <span>{data.meta.community}</span>
                 <span aria-hidden="true">·</span>
-                <EditableText
-                  as="span"
-                  singleLine
-                  ariaLabel="Age range"
-                  value={data.meta.ageRange}
-                  onChange={(val) =>
-                    onUpdateData((prev) => ({
-                      ...prev,
-                      meta: { ...prev.meta, ageRange: val },
-                    }))
-                  }
-                />
+                <span>{data.meta.ageRange}</span>
               </p>
 
-              <EditableText
-                as="h1"
-                singleLine
-                ariaLabel="Main title"
-                value={data.meta.title}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    meta: { ...prev.meta, title: val },
-                  }))
-                }
-                className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#3A2B22] leading-[1.1] mt-4 text-balance"
-              />
-              <EditableText
-                as="p"
-                singleLine
-                ariaLabel="Subtitle"
-                value={data.meta.subtitle}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    meta: { ...prev.meta, subtitle: val },
-                  }))
-                }
-                className="text-xl sm:text-2xl text-[#9A6B4A] font-bold mt-3 text-balance"
-              />
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#3A2B22] leading-[1.1] mt-4 text-balance">
+                {data.meta.title}
+              </h1>
+              <p className="text-xl sm:text-2xl text-[#9A6B4A] font-bold mt-3 text-balance">
+                {data.meta.subtitle}
+              </p>
             </div>
 
             {/* Warm Educator Welcome Note */}
             <div className="rounded-2xl bg-[#FBF1DF]/68 backdrop-blur-md border border-white/80 ring-1 ring-[#EAD3B0]/75 shadow-[0_6px_24px_rgba(92,64,45,0.035)] p-6 md:p-7">
-              <EditableText
-                as="p"
-                singleLine
-                ariaLabel="Welcome heading"
-                value={data.meta.welcomeLead}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    meta: { ...prev.meta, welcomeLead: val },
-                  }))
-                }
-                className="text-base font-bold text-[#8A5A3B] mb-2"
-              />
-              <EditableText
-                as="p"
-                formatted
-                ariaLabel="Welcome message"
-                value={data.meta.welcomeBody}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    meta: { ...prev.meta, welcomeBody: val },
-                  }))
-                }
-                className={`${proseSize} text-[#4E3E33] italic`}
-              />
+              <p className="text-base font-bold text-[#8A5A3B] mb-2">
+                {data.meta.welcomeLead}
+              </p>
+              <p className={`${proseSize} text-[#4E3E33] italic`}>{data.meta.welcomeBody}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -198,20 +133,7 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
             <CozyImage
               src={NEWSLETTER_IMAGES.readingHero}
               alt="Mother in a cozy knitted sweater reading an open book at a wooden table with her smiling toddler resting a hand on the page"
-              caption={
-                <EditableText
-                  as="span"
-                  singleLine
-                  ariaLabel="Hero photo caption"
-                  value={data.captions.readingHero}
-                  onChange={(val) =>
-                    onUpdateData((prev) => ({
-                      ...prev,
-                      captions: { ...prev.captions, readingHero: val },
-                    }))
-                  }
-                />
-              }
+              caption={data.captions.readingHero}
               credit={renderPhotoCredit(PHOTO_CREDITS.readingHero)}
               fallbackTitle="Reading face-to-face together"
               className="w-full flex flex-col flex-1"
@@ -229,37 +151,13 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
             <p className="text-xs font-semibold text-[#7A6557] mb-2">
               01 · Understanding Early Language
             </p>
-            <EditableText
-              as="h2"
-              singleLine
-              ariaLabel="Developmental Background heading"
-              value={data.developmentalHeading}
-              onChange={(val) =>
-                onUpdateData((prev) => ({
-                  ...prev,
-                  developmentalHeading: val,
-                }))
-              }
-              className="text-3xl sm:text-[2.1rem] font-extrabold text-[#3A2B22] tracking-tight mb-6 text-balance"
-            />
+            <h2 className="text-3xl sm:text-[2.1rem] font-extrabold text-[#3A2B22] tracking-tight mb-6 text-balance">
+              {data.developmentalHeading}
+            </h2>
 
             <div className={`space-y-5 text-[#4E3E33] ${proseSize}`}>
               {data.developmentalParagraphs.map((paragraph, pIdx) => (
-                <EditableText
-                  key={pIdx}
-                  as="p"
-                  formatted
-                  ariaLabel={`Developmental paragraph ${pIdx + 1}`}
-                  value={paragraph}
-                  onChange={(val) =>
-                    onUpdateData((prev) => ({
-                      ...prev,
-                      developmentalParagraphs: prev.developmentalParagraphs.map((p, idx) =>
-                        idx === pIdx ? val : p
-                      ),
-                    }))
-                  }
-                />
+                <p key={pIdx}>{renderFormattedText(paragraph)}</p>
               ))}
             </div>
           </div>
@@ -267,32 +165,12 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
           {/* Right Margin Callout & Interactive Word Explorer (5 cols) */}
           <aside className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl bg-[#FBECEF]/70 backdrop-blur-md border border-white/80 ring-1 ring-[#EED0D6]/80 shadow-[0_6px_24px_rgba(92,64,45,0.035)] p-6 md:p-7">
-              <EditableText
-                as="h3"
-                singleLine
-                ariaLabel="Did You Know heading"
-                value={data.didYouKnow.title}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    didYouKnow: { ...prev.didYouKnow, title: val },
-                  }))
-                }
-                className="text-xl font-extrabold text-[#8A4B56] mb-3"
-              />
-              <EditableText
-                as="p"
-                formatted
-                ariaLabel="Did You Know text"
-                value={data.didYouKnow.body}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    didYouKnow: { ...prev.didYouKnow, body: val },
-                  }))
-                }
-                className="text-[15.5px] leading-[1.68] text-[#4E3E33]"
-              />
+              <h3 className="text-xl font-extrabold text-[#8A4B56] mb-3">
+                {data.didYouKnow.title}
+              </h3>
+              <p className="text-[15.5px] leading-[1.68] text-[#4E3E33]">
+                {renderFormattedText(data.didYouKnow.body)}
+              </p>
             </div>
 
             {/* Interactive Early Communication Examples */}
@@ -333,52 +211,16 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
 
                 <div className="rounded-xl bg-[#FCF8F2]/75 backdrop-blur-sm border border-[#EDE0D0]/80 p-4">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <EditableText
-                      as="span"
-                      singleLine
-                      ariaLabel="Example meaning"
-                      value={activeWordExample.meaning}
-                      onChange={(val) =>
-                        onUpdateData((prev) => ({
-                          ...prev,
-                          earlyWordExamples: prev.earlyWordExamples.map((ex) =>
-                            ex.id === activeWordExample.id ? { ...ex, meaning: val } : ex
-                          ),
-                        }))
-                      }
-                      className="text-base font-bold text-[#8E5B3E]"
-                    />
-                    <EditableText
-                      as="span"
-                      singleLine
-                      ariaLabel="Example source"
-                      value={activeWordExample.source}
-                      onChange={(val) =>
-                        onUpdateData((prev) => ({
-                          ...prev,
-                          earlyWordExamples: prev.earlyWordExamples.map((ex) =>
-                            ex.id === activeWordExample.id ? { ...ex, source: val } : ex
-                          ),
-                        }))
-                      }
-                      className="text-xs font-semibold text-[#7A6557] whitespace-nowrap shrink-0"
-                    />
+                    <span className="text-base font-bold text-[#8E5B3E]">
+                      {activeWordExample.meaning}
+                    </span>
+                    <span className="text-xs font-semibold text-[#7A6557] whitespace-nowrap shrink-0">
+                      {activeWordExample.source}
+                    </span>
                   </div>
-                  <EditableText
-                    as="p"
-                    formatted
-                    ariaLabel="Example explanation"
-                    value={activeWordExample.whyItCounts}
-                    onChange={(val) =>
-                      onUpdateData((prev) => ({
-                        ...prev,
-                        earlyWordExamples: prev.earlyWordExamples.map((ex) =>
-                          ex.id === activeWordExample.id ? { ...ex, whyItCounts: val } : ex
-                        ),
-                      }))
-                    }
-                    className="text-sm leading-relaxed text-[#4E3E33]"
-                  />
+                  <p className="text-sm leading-relaxed text-[#4E3E33]">
+                    {activeWordExample.whyItCounts}
+                  </p>
                 </div>
               </div>
             )}
@@ -392,19 +234,9 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
           <p className="text-xs font-semibold text-[#7A6557] mb-2">
             02 · Everyday Play &amp; Routines
           </p>
-          <EditableText
-            as="h2"
-            singleLine
-            ariaLabel="Daily tips heading"
-            value={data.tipsHeading}
-            onChange={(val) =>
-              onUpdateData((prev) => ({
-                ...prev,
-                tipsHeading: val,
-              }))
-            }
-            className="text-3xl sm:text-[2.1rem] font-extrabold text-[#3A2B22] tracking-tight text-balance"
-          />
+          <h2 className="text-3xl sm:text-[2.1rem] font-extrabold text-[#3A2B22] tracking-tight text-balance">
+            {data.tipsHeading}
+          </h2>
         </div>
 
         {/* 5 Strategy Cards */}
@@ -427,32 +259,10 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
                     </span>
                   </div>
 
-                  <EditableText
-                    as="h3"
-                    singleLine
-                    ariaLabel={`Tip ${index + 1} title`}
-                    value={tip.title}
-                    onChange={(val) =>
-                      onUpdateData((prev) => ({
-                        ...prev,
-                        tips: prev.tips.map((t) => (t.id === tip.id ? { ...t, title: val } : t)),
-                      }))
-                    }
-                    className="text-xl font-extrabold text-[#3A2B22] mb-2"
-                  />
-                  <EditableText
-                    as="p"
-                    formatted
-                    ariaLabel={`Tip ${index + 1} lead`}
-                    value={tip.lead}
-                    onChange={(val) =>
-                      onUpdateData((prev) => ({
-                        ...prev,
-                        tips: prev.tips.map((t) => (t.id === tip.id ? { ...t, lead: val } : t)),
-                      }))
-                    }
-                    className={`${proseSize} text-[#5C4A3E] mb-4`}
-                  />
+                  <h3 className="text-xl font-extrabold text-[#3A2B22] mb-2">{tip.title}</h3>
+                  <p className={`${proseSize} text-[#5C4A3E] mb-4`}>
+                    {renderFormattedText(tip.lead)}
+                  </p>
 
                   <ul
                     className={`space-y-2.5 text-[#4E3E33] list-disc pl-5 ${
@@ -462,27 +272,7 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
                     }`}
                   >
                     {tip.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx}>
-                        <EditableText
-                          as="span"
-                          formatted
-                          ariaLabel={`Tip ${index + 1} bullet ${bIdx + 1}`}
-                          value={bullet}
-                          onChange={(val) =>
-                            onUpdateData((prev) => ({
-                              ...prev,
-                              tips: prev.tips.map((t) =>
-                                t.id === tip.id
-                                  ? {
-                                      ...t,
-                                      bullets: t.bullets.map((b, i) => (i === bIdx ? val : b)),
-                                    }
-                                  : t
-                              ),
-                            }))
-                          }
-                        />
-                      </li>
+                      <li key={bIdx}>{renderFormattedText(bullet)}</li>
                     ))}
                   </ul>
                 </div>
@@ -497,20 +287,7 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
             <CozyImage
               src={NEWSLETTER_IMAGES.familyCircle}
               alt="Four generations of one family smiling together: a baby held by their mother alongside their grandmother and great-grandmother"
-              caption={
-                <EditableText
-                  as="span"
-                  singleLine
-                  ariaLabel="Family photo caption"
-                  value={data.captions.familyCircle}
-                  onChange={(val) =>
-                    onUpdateData((prev) => ({
-                      ...prev,
-                      captions: { ...prev.captions, familyCircle: val },
-                    }))
-                  }
-                />
-              }
+              caption={data.captions.familyCircle}
               credit={renderPhotoCredit(PHOTO_CREDITS.familyCircle)}
               fallbackTitle="Multigenerational family together"
               className="w-full flex flex-col flex-1"
@@ -520,32 +297,12 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
 
           <div className="lg:col-span-5 rounded-2xl bg-[#FBF1DF]/68 backdrop-blur-md border border-white/80 ring-1 ring-[#EAD3B0]/75 shadow-[0_6px_24px_rgba(92,64,45,0.035)] p-7 flex flex-col justify-center">
             <p className="text-xs font-bold text-[#B06572] mb-2">Gentle Guidance</p>
-            <EditableText
-              as="h3"
-              singleLine
-              ariaLabel="When to Check In heading"
-              value={data.whenToCheckIn.title}
-              onChange={(val) =>
-                onUpdateData((prev) => ({
-                  ...prev,
-                  whenToCheckIn: { ...prev.whenToCheckIn, title: val },
-                }))
-              }
-              className="text-2xl font-extrabold text-[#3A2B22] mb-3"
-            />
-            <EditableText
-              as="p"
-              formatted
-              ariaLabel="When to Check In body"
-              value={data.whenToCheckIn.body}
-              onChange={(val) =>
-                onUpdateData((prev) => ({
-                  ...prev,
-                  whenToCheckIn: { ...prev.whenToCheckIn, body: val },
-                }))
-              }
-              className={`${proseSize} text-[#4E3E33]`}
-            />
+            <h3 className="text-2xl font-extrabold text-[#3A2B22] mb-3">
+              {data.whenToCheckIn.title}
+            </h3>
+            <p className={`${proseSize} text-[#4E3E33]`}>
+              {renderFormattedText(data.whenToCheckIn.body)}
+            </p>
           </div>
         </div>
       </section>
@@ -557,32 +314,12 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
             <p className="text-xs font-semibold text-[#7A6557] mb-2">
               03 · Eglinton &amp; Jane Neighbourhood
             </p>
-            <EditableText
-              as="h2"
-              singleLine
-              ariaLabel="Community section heading"
-              value={data.communityHeading}
-              onChange={(val) =>
-                onUpdateData((prev) => ({
-                  ...prev,
-                  communityHeading: val,
-                }))
-              }
-              className="text-3xl sm:text-[2.1rem] font-extrabold text-[#3A2B22] tracking-tight mb-3 text-balance"
-            />
-            <EditableText
-              as="p"
-              formatted
-              ariaLabel="Community intro"
-              value={data.communityIntro}
-              onChange={(val) =>
-                onUpdateData((prev) => ({
-                  ...prev,
-                  communityIntro: val,
-                }))
-              }
-              className={`${proseSize} text-[#5C4A3E] max-w-2xl`}
-            />
+            <h2 className="text-3xl sm:text-[2.1rem] font-extrabold text-[#3A2B22] tracking-tight mb-3 text-balance">
+              {data.communityHeading}
+            </h2>
+            <p className={`${proseSize} text-[#5C4A3E] max-w-2xl`}>
+              {renderFormattedText(data.communityIntro)}
+            </p>
 
             <div
               className="inline-flex flex-wrap items-center gap-1 p-1 mt-6 rounded-xl bg-[#EFE4D6]/60 backdrop-blur-sm border border-white/65"
@@ -620,20 +357,7 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
             <CozyImage
               src={NEWSLETTER_IMAGES.communityPlay}
               alt="Educators reading a picture book aloud to young children and families during a bilingual community library storytime"
-              caption={
-                <EditableText
-                  as="span"
-                  singleLine
-                  ariaLabel="Community photo caption"
-                  value={data.captions.communityPlay}
-                  onChange={(val) =>
-                    onUpdateData((prev) => ({
-                      ...prev,
-                      captions: { ...prev.captions, communityPlay: val },
-                    }))
-                  }
-                />
-              }
+              caption={data.captions.communityPlay}
               credit={renderPhotoCredit(PHOTO_CREDITS.communityPlay)}
               fallbackTitle="Community bilingual storytime"
               imgClassName="aspect-[4/3]"
@@ -655,85 +379,19 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
                       Program {res.number}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <EditableText
-                      as="span"
-                      singleLine
-                      ariaLabel="Program category"
-                      value={res.categoryLabel}
-                      onChange={(val) =>
-                        onUpdateData((prev) => ({
-                          ...prev,
-                          communityResources: prev.communityResources.map((r) =>
-                            r.id === res.id ? { ...r, categoryLabel: val } : r
-                          ),
-                        }))
-                      }
-                    />
+                    <span>{res.categoryLabel}</span>
                     <span aria-hidden="true">·</span>
-                    <EditableText
-                      as="span"
-                      singleLine
-                      ariaLabel="Program cost"
-                      value={res.cost}
-                      onChange={(val) =>
-                        onUpdateData((prev) => ({
-                          ...prev,
-                          communityResources: prev.communityResources.map((r) =>
-                            r.id === res.id ? { ...r, cost: val } : r
-                          ),
-                        }))
-                      }
-                      className="font-bold text-[#8E5B3E]"
-                    />
+                    <span className="font-bold text-[#8E5B3E]">{res.cost}</span>
                   </p>
 
-                  <EditableText
-                    as="h3"
-                    singleLine
-                    ariaLabel="Program name"
-                    value={res.name}
-                    onChange={(val) =>
-                      onUpdateData((prev) => ({
-                        ...prev,
-                        communityResources: prev.communityResources.map((r) =>
-                          r.id === res.id ? { ...r, name: val } : r
-                        ),
-                      }))
-                    }
-                    className="text-xl sm:text-2xl font-extrabold text-[#3A2B22] mb-2.5"
-                  />
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#3A2B22] mb-2.5">
+                    {res.name}
+                  </h3>
 
                   <p className={`${proseSize} text-[#4E3E33] mb-4`}>
-                    <EditableText
-                      as="span"
-                      formatted
-                      ariaLabel="Program description"
-                      value={res.description}
-                      onChange={(val) =>
-                        onUpdateData((prev) => ({
-                          ...prev,
-                          communityResources: prev.communityResources.map((r) =>
-                            r.id === res.id ? { ...r, description: val } : r
-                          ),
-                        }))
-                      }
-                    />{' '}
+                    {renderFormattedText(res.description)}{' '}
                     {res.highlight && (
-                      <EditableText
-                        as="strong"
-                        singleLine
-                        ariaLabel="Program highlight"
-                        value={res.highlight}
-                        onChange={(val) =>
-                          onUpdateData((prev) => ({
-                            ...prev,
-                            communityResources: prev.communityResources.map((r) =>
-                              r.id === res.id ? { ...r, highlight: val } : r
-                            ),
-                          }))
-                        }
-                        className="font-bold text-[#3A2B22]"
-                      />
+                      <strong className="font-bold text-[#3A2B22]">{res.highlight}</strong>
                     )}
                   </p>
 
@@ -742,79 +400,20 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
                       <div>
                         <dt className="text-xs font-bold text-[#7A6557] mb-0.5">Location</dt>
                         <dd className="text-[#3A2B22]">
-                          <EditableText
-                            as="span"
-                            singleLine
-                            ariaLabel="Program location"
-                            value={res.location}
-                            onChange={(val) =>
-                              onUpdateData((prev) => ({
-                                ...prev,
-                                communityResources: prev.communityResources.map((r) =>
-                                  r.id === res.id ? { ...r, location: val } : r
-                                ),
-                              }))
-                            }
-                          />
-                          {res.schedule && (
-                            <>
-                              {' - '}
-                              <EditableText
-                                as="span"
-                                singleLine
-                                ariaLabel="Program schedule"
-                                value={res.schedule}
-                                onChange={(val) =>
-                                  onUpdateData((prev) => ({
-                                    ...prev,
-                                    communityResources: prev.communityResources.map((r) =>
-                                      r.id === res.id ? { ...r, schedule: val } : r
-                                    ),
-                                  }))
-                                }
-                              />
-                            </>
-                          )}
+                          {res.location}
+                          {res.schedule ? ` - ${res.schedule}` : ''}
                         </dd>
                       </div>
                     )}
                     <div>
                       <dt className="text-xs font-bold text-[#7A6557] mb-0.5">How to Access</dt>
                       <dd className="text-[#3A2B22] leading-relaxed">
-                        <EditableText
-                          as="span"
-                          formatted
-                          ariaLabel="How to access program"
-                          value={res.howToAccess}
-                          onChange={(val) =>
-                            onUpdateData((prev) => ({
-                              ...prev,
-                              communityResources: prev.communityResources.map((r) =>
-                                r.id === res.id ? { ...r, howToAccess: val } : r
-                              ),
-                            }))
-                          }
-                        />
+                        {renderFormattedText(res.howToAccess)}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold text-[#7A6557] mb-0.5">Languages</dt>
-                      <dd className="text-[#3A2B22]">
-                        <EditableText
-                          as="span"
-                          singleLine
-                          ariaLabel="Program languages"
-                          value={res.languages}
-                          onChange={(val) =>
-                            onUpdateData((prev) => ({
-                              ...prev,
-                              communityResources: prev.communityResources.map((r) =>
-                                r.id === res.id ? { ...r, languages: val } : r
-                              ),
-                            }))
-                          }
-                        />
-                      </dd>
+                      <dd className="text-[#3A2B22]">{res.languages}</dd>
                     </div>
                   </dl>
                 </div>
@@ -880,71 +479,33 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
 
         {/* Further Information Directory */}
         <div className="mt-12 pt-10 border-t border-[#E8D9C7]">
-          <EditableText
-            as="h3"
-            singleLine
-            ariaLabel="Further information heading"
-            value={data.furtherInfoHeading}
-            onChange={(val) =>
-              onUpdateData((prev) => ({
-                ...prev,
-                furtherInfoHeading: val,
-              }))
-            }
-            className="text-2xl font-extrabold text-[#3A2B22] mb-2"
-          />
+          <h3 className="text-2xl font-extrabold text-[#3A2B22] mb-2">
+            {data.furtherInfoHeading}
+          </h3>
           <p className="text-sm text-[#7A6557] mb-6">
             Trusted Canadian speech, literacy, and early childhood guides to explore at home.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {data.furtherInfoLinks.map((item) => (
-              <div
+              <a
                 key={item.id}
-                className="rounded-2xl bg-white/62 backdrop-blur-md border border-white/80 ring-1 ring-[#E9DCCB]/65 shadow-[0_6px_24px_rgba(92,64,45,0.035)] p-6 hover:bg-white/80 hover:ring-[#C99B7B]/65 transition-colors flex flex-col justify-between gap-4"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl bg-white/62 backdrop-blur-md border border-white/80 ring-1 ring-[#E9DCCB]/65 shadow-[0_6px_24px_rgba(92,64,45,0.035)] p-6 hover:bg-white/84 hover:ring-[#C99B7B]/65 transition-colors flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B4A]"
               >
                 <div>
-                  <EditableText
-                    as="h4"
-                    singleLine
-                    ariaLabel="Further resource title"
-                    value={item.name}
-                    onChange={(val) =>
-                      onUpdateData((prev) => ({
-                        ...prev,
-                        furtherInfoLinks: prev.furtherInfoLinks.map((l) =>
-                          l.id === item.id ? { ...l, name: val } : l
-                        ),
-                      }))
-                    }
-                    className="text-lg font-extrabold text-[#3A2B22] mb-2"
-                  />
-                  <EditableText
-                    as="p"
-                    formatted
-                    ariaLabel="Further resource description"
-                    value={item.description}
-                    onChange={(val) =>
-                      onUpdateData((prev) => ({
-                        ...prev,
-                        furtherInfoLinks: prev.furtherInfoLinks.map((l) =>
-                          l.id === item.id ? { ...l, description: val } : l
-                        ),
-                      }))
-                    }
-                    className="text-sm leading-relaxed text-[#5C4A3E]"
-                  />
+                  <h4 className="text-lg font-extrabold text-[#3A2B22] group-hover:text-[#9A6B4A] transition-colors mb-2">
+                    {item.name}
+                  </h4>
+                  <p className="text-sm leading-relaxed text-[#5C4A3E]">{item.description}</p>
                 </div>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A6B4A] hover:text-[#7A5135] hover:underline underline-offset-2 w-fit"
-                >
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A6B4A]">
                   {item.domain}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
+                </span>
+              </a>
             ))}
           </div>
         </div>
@@ -964,20 +525,7 @@ export function ReadingGuide({ data, comfortText, onUpdateData }: ReadingGuidePr
               key={ref.id}
               className="apa-hanging text-sm leading-relaxed text-[#4E3E33] break-words"
             >
-              <EditableText
-                as="span"
-                formatted
-                ariaLabel="APA citation"
-                value={ref.citation}
-                onChange={(val) =>
-                  onUpdateData((prev) => ({
-                    ...prev,
-                    references: prev.references.map((r) =>
-                      r.id === ref.id ? { ...r, citation: val } : r
-                    ),
-                  }))
-                }
-              />{' '}
+              {renderFormattedText(ref.citation)}{' '}
               {ref.url && (
                 <a
                   href={ref.url}
